@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-19
+
+### Added
+
+- `BadRequestException`, `ConcurrencyException`, `ConflictException`, `ForbiddenAccessException` and
+  `UnauthenticatedAccessException` have a constructor that takes the original exception, so it is not
+  lost when one exception is converted to another.
+
+### Fixed
+
+- `ApiException.Message` is the model's title when the API sent no detail. It was empty, or .NET's
+  "Exception of type ... was thrown."
+- `ExceptionModel.Failures` is empty when the API sends `"failures": null`. Reading
+  `ApiException.Failures` threw.
+- The README listed types that do not exist and the wrong status for `ConcurrencyException`.
 ## [1.1.1] - 2026-10-25
 
 ### Updated

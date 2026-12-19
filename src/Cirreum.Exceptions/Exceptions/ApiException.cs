@@ -3,13 +3,14 @@
 /// <summary>
 /// An exception thrown when a client receives an exception from an api call.
 /// </summary>
-/// <param name="exceptionModel"></param>
+/// <param name="exceptionModel">The error returned by the api.</param>
 /// <remarks>
 /// <para>
-/// Works the core <see cref="ExceptionModel"/> and exception handling.
+/// The message is the model's <see cref="ExceptionModel.Detail"/>, or its
+/// <see cref="ExceptionModel.Title"/> when there is no detail.
 /// </para>
 /// </remarks>
-public class ApiException(ExceptionModel exceptionModel) : Exception(exceptionModel.Detail) {
+public class ApiException(ExceptionModel exceptionModel) : Exception(GetMessage(exceptionModel)) {
 
 	/// <summary>
 	/// Gets the <see cref="ExceptionModel"/> for the error.
@@ -33,5 +34,10 @@ public class ApiException(ExceptionModel exceptionModel) : Exception(exceptionMo
 			return [.. this.Model.Failures];
 		}
 	}
+
+	private static string GetMessage(ExceptionModel model) =>
+		!string.IsNullOrWhiteSpace(model.Detail) ? model.Detail
+		: !string.IsNullOrWhiteSpace(model.Title) ? model.Title
+		: "Unknown Error";
 
 }

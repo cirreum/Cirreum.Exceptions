@@ -78,7 +78,7 @@ public class ExceptionModel {
 	/// <summary>
 	/// Optional collection of other failures associated with the exception.
 	/// </summary>
-	public IEnumerable<FailureModel> Failures { get; set; } = [];
+	public IEnumerable<FailureModel> Failures { get; set => field = value ?? []; } = [];
 
 	/// <summary>
 	/// Gets the <see cref="IDictionary{TKey, TValue}"/> for extension members.

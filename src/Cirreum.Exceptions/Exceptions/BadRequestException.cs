@@ -21,4 +21,13 @@ public class BadRequestException : Exception {
 		: base(message) {
 	}
 
+	/// <summary>
+	/// Construct a new instance using the specified message and cause.
+	/// </summary>
+	/// <param name="message">The message describing the exception.</param>
+	/// <param name="inner">The exception that is the cause of the current exception.</param>
+	public BadRequestException(string message, Exception inner)
+		: base(message, inner) {
+	}
+
 }
