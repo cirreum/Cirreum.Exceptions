@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. Applications on `net8.0`, `net9.0` or `net10.0` stay on 1.x. See
+  [MIGRATION-v2.md](MIGRATION-v2.md).
+- References `Cirreum.Result` 3.
 ## [1.2.0] - 2026-12-19
 
 ### Added
